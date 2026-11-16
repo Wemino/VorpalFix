@@ -35,6 +35,8 @@ A patch that addresses various technical issues and adds quality-of-life improve
 
 - Fixed a crash that occurred when saving at resolutions where the width is not a multiple of 4 (e.g., 1366x768), as well as another crash that could happen while fetching the resolution list.
 
+- Fixed a crash when opening the Load menu with save files dated after January 2038.
+
 - Fixed missing particle effects for re-materialization visuals of Alice's throwable weapons.
 
 - Fixed models being rendered completely black in places where the map has no lighting data, such as the Demon Dice pickup in Fungiferous Flora.

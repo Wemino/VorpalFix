@@ -328,6 +328,7 @@ bool FixFrameRateLimiter = false;
 bool FixMouseWheel = false;
 bool FixTextureClamping = false;
 bool FixLongPk3FileNames = false;
+bool FixYear2038Crash = false;
 bool FixWindowBackgroundFlash = false;
 bool OptimizeSaveSpeed = false;
 
@@ -413,6 +414,7 @@ static void ReadConfig()
 	FixMouseWheel = IniHelper::ReadInteger("Fixes", "FixMouseWheel", 1) == 1;
 	FixTextureClamping = IniHelper::ReadInteger("Fixes", "FixTextureClamping", 1) == 1;
 	FixLongPk3FileNames = IniHelper::ReadInteger("Fixes", "FixLongPk3FileNames", 1) == 1;
+	FixYear2038Crash = IniHelper::ReadInteger("Fixes", "FixYear2038Crash", 1) == 1;
 	FixWindowBackgroundFlash = IniHelper::ReadInteger("Fixes", "FixWindowBackgroundFlash", 1) == 1;
 	OptimizeSaveSpeed = IniHelper::ReadInteger("Fixes", "OptimizeSaveSpeed", 1) == 1;
 
@@ -3260,6 +3262,13 @@ static void ApplyFixLongPk3FileNames()
 	MemoryHelper::MakeCALL(0x41B341, reinterpret_cast<uintptr_t>(&FS_LoadZipFile_unzGetCurrentFileInfo_Override));
 }
 
+static void ApplyFixYear2038Crash()
+{
+	if (!FixYear2038Crash) return;
+
+	MemoryHelper::WriteMemory<uint8_t>(0x455948, 0x7C);
+}
+
 static void ApplyFixSystemWideGamma()
 {
 	if (!FixSystemWideGamma) return;
@@ -3620,6 +3629,7 @@ static void Init()
 	ApplyFixFrameRateLimiter();
 	ApplyFixTextureClamping();
 	ApplyFixLongPk3FileNames();
+	ApplyFixYear2038Crash();
 	ApplyOptimizeSaveSpeed();
 
 	// General
