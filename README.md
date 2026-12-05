@@ -16,8 +16,11 @@ A patch that addresses various technical issues and adds quality-of-life improve
 > 
 > This patch allows the game to launch independently (by executing `alice.exe`), so it is not necessary to install it alongside Alice: Madness Returns.
 
-> [!TIP]  
+> [!TIP]
 > If you own *Alice: Madness Returns*, check out [MadnessPatch](https://github.com/Wemino/MadnessPatch)!
+
+> [!NOTE]
+> Interested in how the game works under the hood? Check out [Alice1-decomp](https://github.com/Wemino/Alice1-decomp), a decompilation of American McGee's Alice. It's not needed to use VorpalFix.
 
 ### Steam Deck/Linux Specific Instructions (Windows users can skip this)
 > [!WARNING]
@@ -342,6 +345,10 @@ Adds support for PlayStation and Nintendo Switch controllers via SDL3.
     </tr>
   </table>
 </div>
+
+## Related Projects
+- [Alice1-decomp](https://github.com/Wemino/Alice1-decomp): decompilation of American McGee's Alice.
+- [MadnessPatch](https://github.com/Wemino/MadnessPatch): a patch for Alice: Madness Returns.
 
 ## Credits
 - [SDL3](https://www.libsdl.org/) for improved controller support.
